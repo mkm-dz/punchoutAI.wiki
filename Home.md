@@ -59,14 +59,14 @@ The keras agent understands _actions_ as a decimal where:
 So 14 would be: _Left+A_ and 20 would be _B_
 This mapping is created by the _createMapping_ method and saved as a positional array.
 
-Whenever keras predicts if gives you this two decimal number and whenever it remembers it expects this two decimal number
+Whenever keras predicts it gives you this two decimal number and whenever it remembers it expects this two decimal number
 
 # RunBot
 The glue for all the parts, I saw some people using environment to keep everything together, I decided to do it in this way as it helps my mental model (keep everything separated). The basic logic is:
 1. Create the environment, the agent and the server. 
 1. Wait until the server is marked as ready
 1. Send the reset command to the emulator (start fresh the round)
-1. Resume the emulator, it will pause after 5 frames, at that point read the state (_state_ var).
+1. Resume the emulator, it will pause after 21 frames, at that point read the state (_state_ var).
 1. Send this state to the keras agent to get the recommended _action_ (it will be random at first)
 1. Send this action to the emulator and wait to see the results from that move
 1. Use setState with the state that you got on the previous step to calculate the reward associated to moving to that state and if this is a final state
