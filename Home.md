@@ -33,6 +33,21 @@ A _gym_ environment that creates the context for the agent:
 * computeDone: returs true if the round is over
 
 # Keras Agent
+**This part can mostly be improved, I'm not an AI expert and this was one of the first hands on I had with Reinforced Learning**
+
+A basic Keras agent that uses:
+* A sequential model
+* Initiliazed with some values I found were recommended ones.
+
+The idea on the agent is that it predicts only when a random number falls above a specified threshold (_self.exploration_rate_, decaying at _self.exploration_decay_ and with a minimum of _self.exploration_min_) using the _act_ function.
+
+The keras agent understands _actions_ as a decimal where:
+* The first digit represents the button which is being pushed (0 None, 1 A, 2 B)
+* The second digit represent the directional pad pressed (0 None, 1 Up, 2 Right, 3 Down, 4 Left)
+So 14 would be: _Left+A_ and 20 would be _B_
+This mapping is created by the _createMapping_ method and saved as a positional array.
+
+Whenever keras predicts if gives you this two decimal number and whenever it remembers it expects this two decimal number
 
 # RunBot
 The glue for all the parts, I saw some people using environment to keep everything together, I decided to do it in this way as it helps my mental model (keep everything separated). The basic logic is:
