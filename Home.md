@@ -15,9 +15,21 @@ The client object most important feature is the _template_ variable. This JSON o
 The remaining code is just a websocket implementation
 
 ## Server
-
+The server listens to emulator states. When a command is received it puts the parsed state in a public variable that is listened by the runBot (and used as a semaphore for a pretty basic thread sync implementation)
 
 # Gym Environment
+A _gym_ environment that creates the context for the agent:
+* init: Initializes the observation space with the following observations that represent the games memory state: id of opponent, action the opponent is executing, remaining time on the round, boolean is the round over?, number of hearts, result (in case round is over is true), ability to throw punches (Mac is not stunned)
+
+* step: is used to calculate  the casted state, the reward that you will get **for moving INTO the casted state** and if that state is a final state (done)
+* reset: resets the environment variables to the initial values
+* seed: NOT USED
+* render: NOT USED
+* setState: set the received object as the current environment state
+* computeState: receives a state and calculates if this state will put in a final state (done) it also casts the state to a state that Keras can understand
+* computeReward: calculates the reward on the current state, the environment holds some variables to calculate the context in the fight:
+*  (the score will increase if mac hits his enemy, mac failed a punch if the number of hearts is less than the previous number)
+
 
 # Keras Agent
 
