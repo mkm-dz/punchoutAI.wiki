@@ -28,7 +28,7 @@ A _gym_ environment that creates the context for the agent:
 * setState: set the received object as the current environment state
 * computeState: receives a state and calculates if this state will put in a final state (done) it also casts the state to a state that Keras can understand
 * computeReward: calculates the reward on the current state, the environment holds some variables to calculate the context in the fight:
-*  (the score will increase if mac hits his enemy, mac failed a punch if the number of hearts is less than the previous number)
+**  (the score will increase if mac hits his enemy, mac failed a punch if the number of hearts is less than the previous number)
 
 
 # Keras Agent
