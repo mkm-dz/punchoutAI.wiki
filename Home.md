@@ -9,7 +9,7 @@ The emulator side is based on an implementation made by the Gyroscope team, I mo
     * Mac will finish any movement if it was already executing (new movements will not be executed yet)
     * If The opponent is starting an action and Mac is not moving: we send our status to the server (enemy is attacking)
     * If we are waiting for an opponent action to end and mac was still: we send our status to the server (enemy just finish attacking)
-    * New moves from Mac are being executed if none of the previous conditions were met.
+    * New moves from Mac are being executed (they will be finished on the next frames) and the status will be sent to the server when Mac finishes moving.
 
 # Python Client & Server
 For the python side there are two components that handle the communication with the Emulator a client and a server. I decided to go with two different pipes instead of one mostly because I was observing random delays that were affecting some measurements. The client sends commands to the emulator (next Mac move) and the server receives the information from the emulator(data before/after each move)
