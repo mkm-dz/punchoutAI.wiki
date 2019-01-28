@@ -1,6 +1,15 @@
 Welcome to the punchoutAI wiki!
 
 # The emulator
+The emulator side is based on an implementation made by the Gyroscope team, I modified it to:
+* Create a server and a client for the emulator, the client reads the commands given by the **RunBot.py** script and the server sends the state to the same script. Details on why I followed this design are below.
+* Reads from specific memory locations (health, hearths, id, action)
+* Executes commands from python, **We need X amount of frames between the moment we send the commands and the moment we can read the state, this is because the movement takes around 21 frames.** So if press A we will wait 21 frames until Mac executes the punch and we will need to wait another 21 frames until Mac is back to the initial position). The emulator follows the heuristic below.
+    * A game reset and resume has priority over the commands
+    * Mac will finish any movement if it was already executing (new movements will not be executed yet)
+    * If The opponent is starting an action and Mac is not moving: we send our status to the server (enemy is attacking)
+    * If we are waiting for an opponent action to end and mac was still: we send our status to the server (enemy just finish attacking)
+    * New moves from Mac are being executed if none of the previous conditions were met.
 
 # Python Client & Server
 For the python side there are two components that handle the communication with the Emulator a client and a server. I decided to go with two different pipes instead of one mostly because I was observing random delays that were affecting some measurements. The client sends commands to the emulator (next Mac move) and the server receives the information from the emulator(data before/after each move)
