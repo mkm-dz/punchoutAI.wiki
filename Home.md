@@ -1,7 +1,7 @@
 Welcome to the punchoutAI wiki!
 Hi, thanks for being interested in this project. I started this Bot for educational purposes and after investing some time on it I believe other people can benefit from it. Have fun and feel free to ask any questions.
 
-** I will not accept any Pull Request that contains references to ROMs or ROM's save states **
+**I will not accept any Pull Request that contains references to ROMs or ROM's save states**
 
 # The emulator
 The emulator side is based on an implementation made by the Gyroscope team, I modified it to:
