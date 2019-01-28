@@ -35,3 +35,13 @@ A _gym_ environment that creates the context for the agent:
 # Keras Agent
 
 # RunBot
+The glue for all the parts, I saw some people using environment to keep everything together, I decided to do it in this way as it helps my mental model (keep everything separated). The basic logic is:
+1. Create the environment, the agent and the server. 
+1. Wait until the server is marked as ready
+1. Send the reset command to the emulator (start fresh the round)
+1. Resume the emulator, it will pause after 5 frames, at that point read the state (_state_ var).
+1. Send this state to the keras agent to get the recommended _action_ (it will be random at first)
+1. Send this action to the emulator and wait to see the results from that move
+1. Use setState with the state that you got on the previous step to calculate the reward associated to moving to that state and if this is a final state
+1. Make the agent remember: [the initial state, which action you made, which reward was calculated, what state that action put you into, if this is a final state]
+1. Repeat from step 4 until the round is over
