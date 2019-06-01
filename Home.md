@@ -8,6 +8,7 @@ Hi, thanks for being interested in this project. I started this Bot for educatio
 * Tensorflow (tested with 1.13.1)
 * Keras (tested with 2.2.4)
 * Numpy (tested with 1.16.4)
+* Gym (tested with version 0.10.5)
 
 # The emulator
 The emulator side is based on an implementation made by the Gyroscope team, I modified it to:
@@ -62,7 +63,7 @@ The idea on the agent is that it predicts only when a random number falls above 
 The keras agent understands _actions_ as a decimal where:
 * The first digit represent the timing (time to wait before executing the command): 0 low (5 frames), 1 medium(11 frames), 2 high(18 frames)
 * The second digit represents the button which is being pushed (0 None, 1 A, 2 B, 3 Start)
-* The thir digit represent the directional pad pressed (0 None, 1 Up, 2 Right, 3 Down, 4 Left)
+* The third digit represent the directional pad pressed (0 None, 1 Up, 2 Right, 3 Down, 4 Left)
 So 214 would be:(wait 15 frames then _Left+A_) and 120 would be (wait 11 frames then _B_)
 This mapping is created by the _createMapping_ method and saved as a positional array.
 
