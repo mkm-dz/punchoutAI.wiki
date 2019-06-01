@@ -3,6 +3,12 @@ Hi, thanks for being interested in this project. I started this Bot for educatio
 
 **I will not accept any Pull Request that contains references to ROMs or ROM's save states**
 
+# Prerequisites
+* Python 3.6 (higher versions may work)
+* Tensorflow (tested with 1.13.1)
+* Keras (tested with 2.2.4)
+* Numpy (tested with 1.16.4)
+
 # The emulator
 The emulator side is based on an implementation made by the Gyroscope team, I modified it to:
 * Create a server and a client for the emulator, the client reads the commands given by the **RunBot.py** script and the server sends the state to the same script. Details on why I followed this design are below.
@@ -15,7 +21,7 @@ The emulator side is based on an implementation made by the Gyroscope team, I mo
     * New moves from Mac are being executed (they will be finished on the next frames) and the status will be sent to the server when Mac finishes moving.
 
 # Python Client & Server
-For the python side there are two components that handle the communication with the Emulator a client and a server. I decided to go with two different pipes instead of one mostly because I was observing random delays that were affecting some measurements. The client sends commands to the emulator (next Mac move) and the server receives the information from the emulator(data before/after each move)
+For the python side there are two components that handle the communication with the Emulator a client and a server. I decided to go with two different pipes instead of one mostly because I was observing random delays that were affecting some measurements. The client (emulator) sends the state to the Python server and pauses the game until it receives a reply. The python server parses the state and returns to the client(emulator) a action. The client (emulator) receives the action, resumes the game and executes it.
 
 ## Client
 The client object most important feature is the _template_ variable. This JSON object represents:
@@ -54,9 +60,10 @@ A basic Keras agent that uses:
 The idea on the agent is that it predicts only when a random number falls above a specified threshold (_self.exploration_rate_, decaying at _self.exploration_decay_ and with a minimum of _self.exploration_min_) using the _act_ function.
 
 The keras agent understands _actions_ as a decimal where:
-* The first digit represents the button which is being pushed (0 None, 1 A, 2 B)
-* The second digit represent the directional pad pressed (0 None, 1 Up, 2 Right, 3 Down, 4 Left)
-So 14 would be: _Left+A_ and 20 would be _B_
+* The first digit represent the timing (time to wait before executing the command): 0 low (5 frames), 1 medium(11 frames), 2 high(18 frames)
+* The second digit represents the button which is being pushed (0 None, 1 A, 2 B, 3 Start)
+* The thir digit represent the directional pad pressed (0 None, 1 Up, 2 Right, 3 Down, 4 Left)
+So 214 would be:(wait 15 frames then _Left+A_) and 120 would be (wait 11 frames then _B_)
 This mapping is created by the _createMapping_ method and saved as a positional array.
 
 Whenever keras predicts it gives you this two decimal number and whenever it remembers it expects this two decimal number
